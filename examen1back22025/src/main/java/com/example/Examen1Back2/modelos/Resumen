@@ -1,0 +1,89 @@
+A continuación, se presenta un resumen del proyecto, los errores corregidos,
+una guía para la conexikón a la base de datos y recomendaciones
+
+Documento Resumen del Proyecto
+Descripción del proyecto es un proyecto de backend, diseñado para gestionar un
+sistema educativo simple. La aplicación define un modelo de datos para administrar
+Usuarios, Docentes y Cursos, estableciendo relaciones claras entre ellos.enum.
+
+
+Listado de errores corregidos con explicación Se identificaron y corrigieron
+varios errores en los archivos Java del proyecto, así como en la configuración general:
+
+Se crea el archivo pom.xml y se incluye el generado desde spring initializr
+
+Errores en Curso.java:
+
+
+Línea 8: Se corrigió la sintaxis incorrecta de la anotación @Id.
+Línea 9: Se completó la anotación @GeneratedValue para usar GenerationType.IDENTITY.
+Línea 11: Se añadió el punto y coma (;) faltante al final de la declaración de la variable private String nombre.
+Línea 14: Se eliminó un punto y coma (;) innecesario al final de la anotación @JoinColumn.
+Línea 16: Se añadió el modificador de acceso private y el punto y coma (;) faltantes a la declaración de Docente docente.
+Línea 24: Se creó el constructor public Curso(Integer id, String nombre) para inicializar id y nombre.
+General: Se generaron los Getters y Setters faltantes para la clase Curso.
+
+Errores en Docente.java:
+
+
+Línea 6: Se corrigió el error tipográfico en la anotación @Entit por @Entity.
+Línea 9: Se añadió la anotación @Id que estaba faltando.
+Línea 16: Se corrigieron y completaron las estructuras de relaciones OneToMany y OneToOne, incluyendo:
+Configuración de @OneToMany para la lista de cursos (private List cursos;), con mappedBy, cascade y orphanRemoval, y la anotación @JsonManagedReference para manejar la referencia bidireccional.
+Configuración de @OneToOne para la relación con Usuario (private Usuario usuario;), con cascade y @JoinColumn para la clave foránea, y @JsonManagedReference.
+General: Se crearon los getters y setters faltantes para la clase Docente.
+
+Errores en Usuario.java:
+
+
+Línea 5: Se corrigió el error tipográfico en la anotación @Entit por @Entity.
+Línea 10: Se completó la sintaxis de GenerationType.IDENTITY en la anotación @GeneratedValue.
+Línea 11: Se corrigió el error tipográfico en @Colun por @Column para id_usuario.
+Línea 14: Se corrigió el error tipográfico en @Colun por @Column para correo_electronico.
+General: Se generaron los getters y setters faltantes para la clase Usuario.
+
+Errores de clases faltantes y configuración general:
+
+
+Se identificó y creó la Clase TipoUsuario.java
+de tipo enum que estaba faltando.
+
+    package com.example.Examen1Back2.modelos;
+      public enum TipoUsuario {                                                                           }
+              }
+
+Guía paso a paso de cómo realizar la conexión a la base de datos
+Para establecer la conexión a la base de datos, se realizó:
+
+
+Creación de la Base de Datos:
+
+
+Cree una base de datos en MySQL llamada develop_db. Puede hacerlo a través de MySQL
+Creación de Usuario y Contraseña:
+Dentro de su instancia de MySQL, cree un usuario, usu) y con una contraseña , Dani.2001.
+Se otorgan los permisos necesarios a este usuario sobre la base de datos develop_db.
+
+Configuración del Archivo application.properties:
+
+
+Localicé el archivo application.properties en su proyecto (src/main/resources).
+Se crean las siguientes propiedades para configurar la conexión:
+spring.application.name=Examen1Back2
+spring.datasource.url=jdbc:mysql://localhost:3306/develop_db (Define la URL de conexión a la base de datos MySQL).
+spring.datasource.username=usu (Define el nombre de usuario de la base de datos).
+spring.datasource.password=Dani.2001 (Define la contraseña del usuario de la base de datos).
+spring.jpa.show-sql=true (Configura JPA para mostrar las sentencias SQL generadas en la consola).
+spring.jpa.hibernate.ddl-auto=update (Configura Hibernate para actualizar el esquema de la base de datos automáticamente según las entidades).
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect (Especifica el dialecto de Hibernate para MySQL 8).
+spring.jpa.open-in-view=false (Configura la administración de transacciones y sesiones de JPA).
+
+Recomendaciones para evitar errores similares en el futuro Basado en los errores corregidos, se sugieren las siguientes recomendaciones:
+
+
+Atención a la Sintaxis y Ortografía: Muchos errores fueron de tipeo en anotaciones (@Entity, @Column, @GeneratedValue, @Id) y de sintaxis básica (puntos y comas, modificadores de acceso). Una revisión minuciosa del código, preferiblemente con un IDE que proporcione auto-completado y resaltado de errores, puede prevenir estos problemas.
+Uso de Plantillas y Generación Automática: Aproveche las funcionalidades de su IDE para generar automáticamente constructores, getters y setters. Esto reduce errores manuales y asegura la completitud del código.
+Entendimiento Profundo de JPA y Hibernate: Familiarícese con las anotaciones de JPA y las estrategias de mapeo de relaciones (@OneToMany, @ManyToOne, @OneToOne, @JoinColumn, @JsonManagedReference). Un buen entendimiento de cómo funcionan estas anotaciones es crucial para evitar errores en el diseño de la base de datos y la interacción entre entidades.
+Revisión de Código (Code Review): Implementar revisiones de código por parte de otro desarrollador puede ayudar a identificar errores que el autor original podría haber pasado por alto.
+Pruebas Tempranas y Frecuentes: Realizar pruebas unitarias e integrales de manera constante puede detectar problemas de conectividad o de mapeo de entidades en etapas tempranas del desarrollo.
+Estandarización de Convenciones: Seguir convenciones de código y nomenclatura puede reducir la ambigüedad y facilitar la lectura y el mantenimiento del código, disminuyendo la probabilidad de errores de sintaxis.
